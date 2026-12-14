@@ -10,7 +10,9 @@ from typing import Any
 
 import pandas as pd
 from jinja2 import Template
+from matplotlib.colors import to_hex
 
+import ilamb3
 import ilamb3.regions as ilr
 from ilamb3.analysis import add_overall_score
 from ilamb3.run import _clean_pathname, parse_benchmark_setup
@@ -156,6 +158,20 @@ def generate_dashboard_page(
         "udcCellValue": 1,
         "logofile": "None",
     }
+
+    # if groups are found, lets add their coloring
+    if "group" in df:
+        config["groupColumns"] = {}
+        config["firstRowBgColor"] = []
+        config["xdimOrder"] = []
+        for (group, source), _ in df.groupby(["group", "source"]):
+            if group not in config["groupColumns"]:
+                config["groupColumns"][group] = []
+            config["groupColumns"][group] += [source]
+            config["firstRowBgColor"] += [
+                to_hex(ilamb3.conf["label_colors"].get(group, "0.9"))
+            ]
+            config["xdimOrder"] += [source]
 
     # display standardized scalars if there is more than one model
     model_count = df.loc[df["source"] != "Reference", "source"].nunique()

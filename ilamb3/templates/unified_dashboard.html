@@ -2,137 +2,279 @@
 <html lang="en">
 <head>
    <meta charset="utf-8" />
-   <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/climatemodeling/unified-dashboard@latest/dist/js/lmtud_bundle.min.js"></script>
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/climatemodeling/unified-dashboard@latest/dist/css/lmtud_bundle.min.css">
+   <!-- have to add jsPDF here, require(jspdf) will cause import error-->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+   <!-- js -->
+   <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/climatemodeling/unified-dashboard@1.5.0/dist/js/lmtud_bundle.min.js"></script>
+   <!-- css-->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/climatemodeling/unified-dashboard@1.5.0/dist/css/lmtud_bundle.min.css"/>
+   <!-- fallback to local copies -->
+   <script>
+      if (typeof window.lmtUDLoaded === 'undefined') {
+        console.log('UDEB: Fallback to local JS and CSS files')
+        locUDScript = document.createElement('script');
+        locUDScript.type = 'text/javascript';
+        locUDScript.src = 'js/lmtud_bundle.min.js';
+        document.getElementsByTagName("head")[0].appendChild(locUDScript);
+
+        // Create new link Element
+        var locUDLink = document.createElement('link');
+        // set the attributes for link element
+        locUDLink.rel = 'stylesheet';
+        locUDLink.type = 'text/css';
+        locUDLink.href = 'css/lmtud_bundle.min.css';
+
+        // Get HTML head element to append
+        // link element to it
+        document.getElementsByTagName('head')[0].appendChild(locUDLink);
+      }
+   </script>
 </head>
+
 <body>
+
     <nav id="menu" class="menu">
-      <a href="https://www.ilamb.org" target="_blank">
+      <a href="https://www.bgc-feedbacks.org" target="_blank">
         <header class="menu-header">
           <span class="menu-header-title">Settings</span>
         </header>
       </a>
+
+
+
+      <!--multiple select box-->
       <section class="menu-section">
-         <div id="ck-button">
-             <label>
-                <input type="checkbox" name="colorblind" id="colorblind" class="mybtn" onchange="tableColor()" checked="true"><span>Colorblind colors</span>
-             </label>
-         </div>
+          <h3 class="menu-section-title"> Hide Columns </h3>
+          <select class="js-choice-hide" id="hlist" name="hide-list" multiple="multiple" style="width:75%"> </select>
       </section>
+
+
+      <!-- X and Y dimension selection -->
       <section class="menu-section">
-          <select class="hide-list" id="hlist" name="states[]" multiple="multiple" style="width:75%"> </select>
+          <h3 class="menu-section-title"> X&Y Dimensions </h3>
+          <select class="js-choice-xdim" id="js-choice-mini-dim1" style="width:75%"> <option disabled=true>Select X/Column</option></select>
+          <select class="js-choice-ydim" id="js-choice-mini-dim2" style="width:75%"> <option disabled=true>Select Y/Row</option></select>
       </section>
-      <section class="menu-section">
-          <select class="select-choice-x" id="select-choice-mini-x" style="width:75%"> <option></option></select>
-          <select class="select-choice-y" id="select-choice-mini-y" style="width:75%"> <option></option></select>
+
+      <section class="menu-section" id="menu-section-fixdim">
+          <h3 class="menu-section-title"> Other Dimensions </h3>
+          <select class="js-choice-0" id="js-choice-mini-0" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-1" id="js-choice-mini-1" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-2" id="js-choice-mini-2" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-3" id="js-choice-mini-3" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-4" id="js-choice-mini-4" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-5" id="js-choice-mini-5" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-6" id="js-choice-mini-6" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-7" id="js-choice-mini-7" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-8" id="js-choice-mini-8" style="width:75%; display:none"> <option></option></select>
+          <select class="js-choice-9" id="js-choice-mini-9" style="width:75%; display:none"> <option></option></select>
       </section>
+
+
+
       <section class="menu-section">
-          <select class="select-choice-1" id="select-choice-mini-0" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-2" id="select-choice-mini-1" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-3" id="select-choice-mini-2" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-4" id="select-choice-mini-3" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-5" id="select-choice-mini-4" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-6" id="select-choice-mini-5" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-7" id="select-choice-mini-6" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-8" id="select-choice-mini-7" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-9" id="select-choice-mini-8" style="width:75%; display:none"> <option></option></select>
-          <select class="select-choice-9" id="select-choice-mini-9" style="width:75%; display:none"> <option></option></select>
-      </section>
-      <section class="menu-section">
-          <h3 class="menu-section-title">Scaling</h3>
-          <label class="el-checkbox el-checkbox-sm">
-             <span class="margin-r">Row</span>
-             <input type="checkbox" class="scarow" value='scarow' id="checkboxsca" checked>
-             <span class="el-checkbox-style  pull-right"></span>
-          </label>
-          <label class="el-checkbox el-checkbox-sm">
-             <span class="margin-r">Column</span>
-             <input type="checkbox" class="scacol" value='scacol' id="checkboxsca">
-             <span class="el-checkbox-style  pull-right"></span>
-          </label>
-          <select class="select-choice-sca" id="select-choice-mini-sca" style="width:75%">
+          <h3 class="menu-section-title">Scaling/Normalization</h3>
+
+             <div class="flex">
+                 <div class="flex items-center me-4 ms-4">
+                     <input id="cb-scarow" type="checkbox" value="scarow" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                     <label for="cb-scarow" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Row</label>
+                 </div>
+                 <div class="flex items-center me-4">
+                     <input id="cb-scacol" type="checkbox" value="scacol" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                     <label for="cb-scacol" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Column</label>
+                 </div>
+             </div>
+
+          <select class="js-choice-norm" id="js-choice-mini-norm" style="width:75%">
              <option value="0" selected> Not normalized </option>
              <option value="1"> Normalized [x-mean(x)]/sigma(x) </option>
              <option value="2"> Normalized [-1:1] </option>
              <option value="3"> Normalized [ 0:1] </option>
           </select>
-          <select class="select-choice-map" id="select-choice-mini-map" style="width:75%">
+
+          <select class="js-choice-cmap" id="js-choice-mini-cmap" style="width:75%">
              <option value="0" selected> ILAMB color mapping </option>
              <option value="1"> Linear color mapping </option>
              <option value="2"> Linear color mapping reverse </option>
           </select>
+
       </section>
+
+
       <hr>
+      <section class="menu-section">
+          <h3 class="menu-section-title">Logo</h3>
+          <select class="js-choice-logo" id="js-choice-mini-logo" style="width:75%">
+	     <option value="default" disabled=true> Select a logo </option>
+             <option value="rubisco_logo.png"> RUBISCO</option>
+             <option value="cmec_logo.png"> CMEC </option>
+             <option value="pmp_logo.png"> PMP</option>
+             <option value="lmt-logo.png"> LMT</option>
+          </select>
+      </section>
+
       <section class="menu-section">
           <h3 class="menu-section-title">Switch</h3>
-          <label class="el-switch el-switch-sm">
-              <input type="checkbox" name="switch" id="tooltips" onchange="toggleTooltips(true)" checked hidden>
-              <span class="el-switch-style"></span>
-              <span class="margin-r">Tooltips</span>
-          </label>
-          <label class="el-switch el-switch-sm">
-              <input type="checkbox" name="switch" id="cellvalue" onchange="toggleCellValue(true)" hidden>
-              <span class="el-switch-style"></span>
-              <span class="margin-r">Cell Value</span>
-          </label>
-          <label class="el-switch el-switch-sm">
-              <input type="checkbox" name="switch" id="bottomtitle" onchange="toggleBottomTitle(true)" hidden>
-              <span class="el-switch-style"></span>
-              <span class="margin-r">Bottom Title</span>
-          </label>
-          <label class="el-switch el-switch-sm">
-              <input type="checkbox" name="switch" id="toptitle" onchange="toggleTopTitle(true)" checked hidden>
-              <span class="el-switch-style"></span>
-              <span class="margin-r">Top Title</span>
-          </label>
-          <label class="el-switch el-switch-sm">
-              <input type="checkbox" name="switch" class="screenheight" id="screenheight" onchange="toggleScreenHeight(true)" checked hidden>
-              <span class="el-switch-style"></span>
-              <span class="margin-r">Screen Height</span>
-          </label>
+            <ul class="w-48 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" style="width:100%; background:#f9f9f9">
+                <li class="w-full border-b border-gray-200 rounded-t-lg dark:border-gray-600">
+                    <div class="flex items-center ps-3">
+                        <input id="cb-toptitle" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                        <label for="cb-toptitle" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">TopTitle</label>
+                    </div>
+                </li>
+                <li class="w-full border-b border-gray-200 rounded-t-lg dark:border-gray-600">
+                    <div class="flex items-center ps-3">
+                        <input id="cb-bottomtitle" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                        <label for="cb-bottomtitle" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">BottomTitle</label>
+                    </div>
+                </li>
+                <!--li class="w-full border-b border-gray-200 rounded-t-lg dark:border-gray-600">
+                    <div class="flex items-center ps-3">
+                        <input id="cb-tooltip" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                        <label for="cb-tooltip" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Tooltip</label>
+                    </div>
+                </li-->
+                <li class="w-full border-b border-gray-200 rounded-t-lg dark:border-gray-600">
+                    <div class="flex items-center ps-3">
+                        <input id="cb-cellvalue" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                        <label for="cb-cellvalue" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">CellValue</label>
+                    </div>
+                </li>
+                <li class="w-full border-b border-gray-200 rounded-t-lg dark:border-gray-600">
+                    <div class="flex items-center ps-3">
+                        <input id="cb-fitscreen" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                        <label for="cb-fitscreen" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">FitScreen</label>
+                    </div>
+                </li>
+            </ul>
       </section>
       <hr>
+
+      <!--section class="menu-section">
+          <button type="button" onchange="tableColor()" class="togglebutton" class="tooglebutton">Colorbind colors</button>
+      </section-->
+
       <section class="menu-section">
-          <button type="button" onclick="expandCollapse('expand');" class="togglebutton">Row Expand/Collapse</button>
+          <!--button type="button" onclick="expandCollapse('expand');" class="togglebutton">Row Expand/Collapse</button-->
+	  <button type="button" onclick="expandCollapse('expand');" class="w-48 ml-2.5 border border-gray-300 text-white bg-blue-700
+	  hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5
+	  me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Row Expand/Collapse</button>
       </section>
-      <hr>
+
+
       <section class="menu-section">
+          <!-- Group Column Header Button -->
+          <button type="button" id="groupHeaderBtn" class="w-48 ml-2.5 border border-gray-300 text-white bg-blue-700
+          hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5
+          me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800">Group Header Title</button>
+
+          <!-- Input Container -->
+          <div id="inputContainer" class="space-y-3">
+              <!-- Initial Input Group -->
+              <div class="input-group flex items-center space-x-2 w-48">
+                  <input type="text" class="w-32 ml-2.5 flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter filter text">
+                  <button class="add-input-btn bg-green-700 hover:bg-green-600 text-white p-2 rounded-full transition duration-200">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+                      </svg>
+                  </button>
+              </div>
+          </div>
+      </section>
+
+
+
+      <section class="menu-section">
+          <button type="button" onclick="cycleColumnSort();" class="w-48 ml-2.5 border border-gray-300 text-white bg-blue-700
+          hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5
+          me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" id="sort-state-text">Toggle Sort Title</button>
+      </section>
+
+      <hr>
+      <!--section class="menu-section">
           <button type="button" onclick="savetoHtml();" class="togglebutton">Save to Html</button>
+          <button type="button" onclick="saveToImage();" class="togglebutton">Save to Image</button>
+      </section-->
+      <section class="menu-section">
+        <form class="max-w-sm ml-2.5">
+          <!--label for="countries" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Save to Image</label-->
+          <select id="saveimage" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500
+	  block w-48 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+            <option selected>Save to Image</option>
+            <option value="PNG">png</option>
+            <option value="JPEG">jpeg</option>
+            <option value="SVG">svg</option>
+            <option value="PDF">pdf</option>
+            <option value="HTML">html</option>
+          </select>
+        </form>
+
+
+
+        <div class="relative mb-6 ml-2.5">
+          <label for="labels-range-input" class="sr-only">Labels range</label>
+          <input id="download-image-dpi" type="range" value="300" min="100" max="600" step="100" class="w-48 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700">
+	    <span class="text-sm text-gray-500 dark:text-gray-400 absolute start-0 -bottom-6">Min (100)</span>
+	    <!--span class="text-sm text-gray-500 dark:text-gray-400 absolute start-1/5 -translate-x-1/2 rtl:translate-x-1/2 -bottom-6">200</span-->
+	    <span class="text-sm text-gray-500 dark:text-gray-400 absolute start-20 -translate-x-1/2 rtl:translate-x-1/2 -bottom-6">300</span>
+            <span class="text-sm text-gray-500 dark:text-gray-400 absolute end-0 -bottom-6">Max (600)</span>
+        </div>
+
+
       </section>
     </nav>
+
     <main id="panel" class="panel">
       <header class="panel-header">
         <span id="sidemenuicon" class="js-slideout-toggle">&#9776&nbsp;Menu</span>
-        <h1 class="title">{{page_title}}</h1>
+        <h1 id="dashboardTitle" class="mb-4 py-3 pr-20 text-base text-center font-extrabold text-black dark:text-black">{{page_title}}</h1>
       </header>
-      <section style="text-align:center">
-        <input name="file" id="file" type="file" onchange="loadlocJson()"/>
+
+      <!--section style="text-align:center"-->
+      <section>
+	<!-- have to use text-align-last to work in chrome-->
+        <input type="file" id="file" style="text-align-last:center" class="flex w-full text-sm text-slate-500 text-center justify-center
+	  file:text-center
+          file:mr-4 file:py-2 file:px-4
+          file:rounded-full file:border-0
+          file:text-sm file:font-semibold
+          file:bg-violet-50 file:text-violet-700
+          hover:file:bg-violet-100
+        " onchange="loadlocJson()"/>
+	<p class="mt-1 text-sm text-center text-gray-500 dark:text-gray-300" id="file_input_help">CMEC schema JSON file</p>
       </section>
+
       <section>
         <div class="tabDiv" id="mytab">
           <div id="dashboard-table"></div>
+             <center>
+                <div
+                  class="legDiv relative inline-block cursor-move select-none border border-gray-300 bg-white p-2.5"
+                  id="dragHandle"
+                >
+                <p>Relative Scale
+                <table class="table-header-rotated" id="scoresLegend">
+                  <tbody>
+                    <tr>
+                      <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    </tr>
+                  </tbody>
+                </table>
+                Worse Value&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Better Value
+                <table class="table-header-rotated" id="missingLegend">
+                  <tbody>
+                    <tr>
+                      <td bgcolor="#808080"></td>
+                    </tr>
+                  </tbody>
+                </table>Missing Data or Error
+                </div>
+             </center>
         </div>
-        <center>
-            <div class="legDiv">
-            <p>Relative Scale
-            <table class="table-header-rotated" id="scoresLegend">
-              <tbody>
-                <tr>
-                  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-                </tr>
-              </tbody>
-            </table>
-            Worse Value&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Better Value
-            <table class="table-header-rotated" id="missingLegend">
-              <tbody>
-                <tr>
-                  <td bgcolor="#808080"></td>
-                </tr>
-              </tbody>
-            </table>Missing Data or Error
-            </div>
-        </center>
       </section>
+
     </main>
+
 </body>
 </html>
