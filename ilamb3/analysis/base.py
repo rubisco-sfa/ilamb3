@@ -131,7 +131,7 @@ def add_overall_score(df: pd.DataFrame) -> pd.DataFrame:
     """
     add = (
         df[df["type"] == "score"]
-        .groupby(["source", "region"] + ["group"] if "group" in df.columns else [])
+        .groupby(["source", "region"] + (["group"] if "group" in df.columns else []))
         .mean(numeric_only=True)
         .reset_index()
     )
