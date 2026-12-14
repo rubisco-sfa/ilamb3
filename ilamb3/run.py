@@ -811,6 +811,7 @@ def set_model_colors(df_datasets: pd.DataFrame):
             "Reference": [0.0, 0.0, 0.0, 1.0],
             "CMIP5": [0.19215, 0.35294, 0.81176, 1.0],
             "CMIP6": [0.81568, 0.21176, 0.21176, 1.0],
+            "CMIP7": [0.93725, 0.74901, 0.01568, 1.0],
         }
     )
     model_names = sorted(
