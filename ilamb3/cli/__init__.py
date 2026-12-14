@@ -157,6 +157,12 @@ def run(
         str | None,
         typer.Option(help="A region label that will be displayed first in the output."),
     ] = None,
+    group_name_facet: Annotated[
+        str | None,
+        typer.Option(
+            help="The facet in the model-db used to designate the name of the group to which the model belongs."
+        ),
+    ] = None,
 ):
     ilamb3.conf.reset()
     region_sources = (
@@ -184,6 +190,7 @@ def run(
         comparison_groupby=["source_id", "grid_label"],
         model_name_facets=["source_id"],
         global_region=main_region,
+        group_name_facets=group_name_facet,
     )
 
     # load local databases
