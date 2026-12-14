@@ -28,7 +28,7 @@ def test_get_and_download_esgf_catalog(conf_yaml: Path):
 
     intake_esgf.conf.set(additional_df_cols=["frequency"])
     df = esgf.get_configure_variables(conf_yaml)
-    cat = esgf.get_esgf_catalog(df, ["MPI-ESM1-2-HR"])
+    cat = esgf.get_esgf_catalog(df, "CMIP6", ["MPI-ESM1-2-HR"])
     yml = esgf.download_esgf_catalog(df, cat)
     assert len(yml) == 3
     assert "CMIP6.CMIP.MPI-M.MPI-ESM1-2-HR.historical.r1i1p1f1.Lmon.gpp.gn" in yml
