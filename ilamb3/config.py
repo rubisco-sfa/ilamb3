@@ -117,6 +117,8 @@ class Config(dict):
         if model_name_facets is not None:
             self["model_name_facets"] = model_name_facets
         if group_name_facets is not None:
+            if not isinstance(group_name_facets, list):
+                group_name_facets = [group_name_facets]
             self["group_name_facets"] = group_name_facets
         if plot_central_longitude is not None:
             self["plot_central_longitude"] = float(plot_central_longitude)
